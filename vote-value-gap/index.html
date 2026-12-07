@@ -1,44 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>住んでいる場所で1票の価値がちがう？</title>
 <style>
-:root{--ink:#183247;--muted:#5b6e7c;--accent:#12796f;--accent2:#e5f4ef;--line:#dce5e8;--bg:#f3f6f7;--warm:#b8472b;--cold:#285f95;--shadow:0 8px 28px #19364a0b;--round:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button{color:inherit}button:disabled,select:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #00877a;outline-offset:3px}button{touch-action:manipulation}a{color:#176d79;text-underline-offset:3px}header{background:#17364a;color:white;padding:22px 0 28px;position:relative;overflow:hidden}header::after{content:"";position:absolute;right:-70px;top:-160px;width:410px;height:410px;border:60px solid #ffffff0b;border-radius:50%;pointer-events:none} .wrap{max-width:1280px;margin:auto;padding:0 24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;display:flex;align-items:center;gap:10px;color:#c4e9df}.eyebrow i{width:9px;height:9px;background:#7bd9bd;border-radius:50%}h1{font-size:clamp(25px,3.5vw,42px);line-height:1.3;letter-spacing:.025em;margin:11px 0 9px}header p{margin:0;color:#deebed;font-size:14px;max-width:780px}.prototype{display:inline-block;font-size:10px;letter-spacing:.05em;padding:2px 8px;border:1px solid #ffffff50;border-radius:99px;margin-left:6px;color:#e8f1f2}.main{padding-top:18px;padding-bottom:38px}.panel{background:white;border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shadow)}.controls{padding:17px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.label{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px;display:flex;gap:7px;align-items:center}.step{display:inline-grid;place-items:center;background:var(--accent);color:white;font-size:11px;width:21px;height:21px;border-radius:7px}.seg{display:flex;gap:5px;background:#edf2f3;padding:5px;border-radius:12px}.seg button{flex:1;min-width:0;background:transparent;border:0;border-radius:8px;padding:10px 6px;line-height:1.3;font-weight:750;font-size:14px;white-space:nowrap}.seg button small{display:block;font-size:10px;font-weight:500;margin-bottom:2px}.seg button[aria-pressed=true]{background:white;color:#0b6a61;box-shadow:0 2px 6px #143a4218;outline:1px solid #c2ded6}.hint{color:var(--muted);font-size:12px;margin:7px 0 0}.context{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 2px 10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.context strong{color:var(--ink)}.context .poptag{font-variant-numeric:tabular-nums}.kpi{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;margin-bottom:14px}.metric{padding:15px 18px;position:relative;min-width:0}.metric.live{border-top:4px solid var(--accent);padding-top:12px}.metric .cap{font-size:12px;color:var(--muted);font-weight:800}.metric .big{font-size:clamp(32px,4vw,47px);font-weight:850;line-height:1.12;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:6px 0;color:#16364a}.metric .big small{font-size:17px;letter-spacing:0;margin-left:4px}.metric .sub{font-size:12px;color:var(--muted);line-height:1.5}.metric .delta{font-size:12px;font-weight:750;display:inline-block;background:#eef3f3;border-radius:6px;padding:2px 7px;margin-top:5px}.metric .delta.good{color:#0b6c58;background:#e3f4e8}.metric .delta.bad{color:#a13c28;background:#fff0e9}.barrow{display:grid;grid-template-columns:70px 1fr auto;gap:6px;align-items:center;font-size:11px;margin-top:7px}.bartrack{background:#edf1f4;border-radius:5px;height:9px;overflow:hidden}.barfill{height:100%;border-radius:5px;min-width:3px;transition:width .25s}.barfill.hot{background:#d96d42}.barfill.cool{background:#5285b7}.barrow b{font-size:11px;white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:14px;align-items:stretch}.mapbox{padding:17px 18px 15px;min-width:0}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sectionhead h2,.side h2{margin:0;font-size:18px;line-height:1.4}.sectionhead p{margin:3px 0 0;font-size:12px;color:var(--muted)}.legend{margin:13px 0 0;display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;font-weight:700}.legend .cooltxt{color:#285f95}.legend .hottxt{color:#a1432d}.swatches{display:flex;gap:2px;align-items:center}.swatches span{width:24px;height:12px;border:1px solid #00000010}.legendnote{font-size:11px;color:var(--muted);font-weight:500}.mapscroll{overflow-x:auto;padding:5px 3px 6px;scrollbar-width:thin}.mapgrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,1fr);gap:3px;min-width:550px;max-width:760px;margin:5px auto 0;position:relative;isolation:isolate;aspect-ratio:13/8.7;background:radial-gradient(ellipse at 60% 55%,#e9f4f6 0%,#f5fafb 55%,#ffffff 85%);border-radius:12px}.tile{position:relative;border:1px solid #32465b22;border-radius:6px;padding:2px 0 1px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.14;transition:background .22s,transform .12s,box-shadow .15s;box-shadow:0 1px 1px #0000000b;z-index:1}.tile:hover{transform:translateY(-2px);z-index:2;box-shadow:0 4px 8px #26374430}.tile.selected{outline:3px solid #17364a;outline-offset:1px;z-index:4}.tile.peer{outline:2px solid #17364a;outline-offset:-2px;z-index:3}.tile.donor::after{content:"移";position:absolute;top:-4px;right:-4px;border-radius:99px;background:#17364a;color:white;font-size:9px;line-height:16px;width:16px;font-weight:bold}.tile .name{font-size:clamp(9px,1vw,12px);font-weight:800;letter-spacing:-.04em}.tile .v{font-size:10px;margin-top:3px;font-variant-numeric:tabular-nums;font-weight:700}.tile .group{font-size:8px;font-weight:600;opacity:.87;margin-top:2px;white-space:nowrap}.mapwater{position:absolute;color:#728e9b;font-size:11px;letter-spacing:.28em;pointer-events:none;z-index:0}.mapwater.one{top:14%;left:35%}.mapwater.two{bottom:12%;right:14%}.mapwater.three{top:53%;left:0%}.compass{position:absolute;top:5%;left:4%;font-size:10px;color:#657e8a;text-align:center;line-height:1.2}.compass b{display:block;font-size:21px}.mapfoot{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 0}.side{padding:18px;display:flex;flex-direction:column;gap:12px}.side .tag{font-size:11px;background:#e9f3f4;color:#2e626e;font-weight:700;padding:4px 9px;border-radius:6px;display:inline-block}.selectedbox{background:#f6f9fa;border:1px solid #e1e9ec;border-radius:12px;padding:13px}.selectedbox h3{font-size:19px;margin:2px 0 3px;line-height:1.35}.selectedbox .selnote{font-size:11px;color:var(--muted);margin:0 0 9px}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.numbers div{border-top:1px solid #dce6e9;padding-top:6px}.numbers span{display:block;color:var(--muted);font-size:10px}.numbers strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}.numbers strong small{font-size:11px;margin-left:2px}.numbers .wide{grid-column:1/-1}.numbers .vote{font-size:25px;line-height:1.1}.action{border-top:1px solid var(--line);padding-top:12px}.action h3{font-size:14px;margin:0 0 5px}.action p{margin:0 0 8px;color:var(--muted);font-size:12px}.action .btnrow{display:flex;gap:7px;align-items:stretch}.btn,.secondary{border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.4;font-weight:750;min-height:40px;transition:background .15s}.btn{border:1px solid var(--accent);background:var(--accent);color:white}.btn:hover:not(:disabled){background:#0b615a}.secondary{background:white;border:1px solid #cbd8de;color:#284c5b}.secondary:hover:not(:disabled){background:#eef5f6}.btnrow>*{flex:1}.full{width:100%}select{width:100%;max-width:100%;border:1px solid #cbd8de;border-radius:8px;padding:9px 10px;color:var(--ink);background:white;font-size:13px;margin-bottom:8px}.status{background:#edf5f4;border-radius:9px;padding:9px 11px;font-size:12px;min-height:44px;color:#245d56}.sidebottom{display:flex;gap:8px;margin-top:auto}.sidebottom button{flex:1}.transferbox{padding:9px 10px;background:#e7f5f0;border-radius:8px;margin:8px 0;font-size:12px;font-weight:700}.note{margin:13px 0 0;padding:12px 15px;border:1px solid #d6e3e5;border-radius:12px;background:#edf5f6;font-size:12px;color:#365766;line-height:1.65}.note b{color:#17364a}.note.official{background:#fff8ed;border-color:#f1dfc2;color:#75562b}.note.official b{color:#69451b}.under{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.under .panel{padding:16px 18px}.under h2{font-size:16px;margin:0 0 8px}.under p{margin:5px 0;font-size:13px}.question{display:flex;gap:11px;align-items:flex-start;padding:10px 0}.question+.question{border-top:1px solid var(--line)}.qnum{background:#e4f4ee;color:#146a5d;border-radius:9px;display:grid;place-items:center;width:29px;height:29px;flex:none;font-size:14px;font-weight:800}.question p{margin:0}.question b{font-size:13px}.question small{display:block;font-size:12px;color:var(--muted)}details{margin-top:14px;background:white;border:1px solid var(--line);border-radius:13px;padding:13px 16px}summary{cursor:pointer;font-size:14px;font-weight:750}details p,details li{font-size:12px;color:var(--muted)}.tablewrap{max-height:380px;overflow:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #e1e8ea;white-space:nowrap}th{position:sticky;top:0;background:#eef3f4;color:var(--muted);font-weight:750}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f7fafb}.ibgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end;margin:18px 0 10px;height:155px}.ibcol{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;font-size:11px;font-weight:700;gap:4px}.ibbar{width:70%;min-height:8px;border-radius:5px 5px 0 0;transition:height .2s;background:#659dba}.ibbar.a{background:#487bb4}.ibbar.b{background:#d67542}.ibcontrols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.ibcontrols label{font-size:12px;font-weight:700}.ibcontrols select{margin-top:5px}.ibmoves{display:flex;gap:8px;flex-wrap:wrap}.ibresult{font-size:15px;margin:9px 0}.ibresult b{font-size:23px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.footer{font-size:11px;color:var(--muted);text-align:center;margin:20px 0 0}.mini{display:none}.changed{font-weight:700;color:#136e60}
-@media(max-width:960px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.wrap{padding:0 16px}.mapbox{padding:14px 10px}.side{padding:14px}.mapgrid{min-width:510px}.tile .name{font-size:10px}.tile .v{font-size:9px}.tile .group{font-size:7px}.kpi .metric{padding:12px 13px}.controls{gap:10px;padding:13px}.seg button{font-size:12px}}@media(max-width:800px){.workspace{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.mapgrid{min-width:540px}.tile .name{font-size:11px}.tile .v{font-size:10px}.tile .group{font-size:8px}.side{gap:10px}.side .numbers{grid-template-columns:repeat(3,1fr)}.numbers .wide{grid-column:auto}.under{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.kpi .compare{grid-column:1/-1}.metric .big{font-size:38px}.mapscroll{margin:0 -4px}.mini{display:inline}}@media(max-width:440px){.wrap{padding:0 11px}.main{padding-top:10px}.header p{font-size:12px}.kpi{gap:7px}.metric .cap{font-size:11px}.metric .big{font-size:34px}.mapgrid{min-width:520px}.sectionhead h2,.side h2{font-size:16px}.ibcontrols{grid-template-columns:1fr 1fr}.ibcontrols .ibthird{grid-column:1/-1}.ibcol{font-size:9px}.ibgrid{gap:1px}.numbers strong{font-size:16px}.sidebottom button{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{
+  --ink:#233044;--muted:#5a677b;--paper:#fffdf6;--white:#fff;--mint:#dff3ef;--mint2:#edf8f5;--teal:#116e68;
+  --yellow:#ffe070;--pink:#f8b6b5;--blue:#b8d9ff;--lav:#d9d0ff;--line:#233044;--softline:#d8e3e4;
+  --good:#e1f5e5;--bad:#fff1ea;--radius:24px;--shadow:0 4px 0 #233044;
+  --display:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif;background-image:radial-gradient(#23304412 1px,transparent 1px);background-size:20px 20px}
+button,select{font:inherit}button{cursor:pointer;border:none;background:none;color:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.wrap{width:min(1220px,100%);margin:auto;padding-inline:24px}
+.topbar{background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:50}.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px}.brand-mark{width:31px;height:31px;border:2px solid var(--line);border-radius:10px;background:var(--yellow);display:grid;place-items:center;transform:rotate(-8deg);font:900 19px/1 Arial,sans-serif}.crumb{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.03em}
+.home-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:0 3px 0 var(--line);transition:transform .12s,box-shadow .12s,background .12s}.home-btn:hover{transform:translateY(-2px)}.home-btn:active{transform:translateY(1px);box-shadow:0 2px 0 var(--line);background:#f7fbfb}
+.hero{padding:22px 0 18px}.hero-box{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:32px;background:var(--mint);box-shadow:0 5px 0 var(--line);padding:26px 28px 28px;isolation:isolate}.hero-box:after{content:"";position:absolute;right:-60px;top:-80px;width:290px;height:290px;border-radius:50%;background:#ffffff44;box-shadow:0 0 0 28px #ffffff28,0 0 0 58px #ffffff1e;z-index:-1}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 11px;box-shadow:0 2px 0 var(--line);font-size:11px;font-weight:900;transform:rotate(-2deg)}.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid var(--line)}
+.hero h1{font-family:var(--display);font-size:clamp(30px,4.6vw,54px);line-height:1.18;letter-spacing:-.04em;margin:14px 0 10px}.hero .mark{position:relative;display:inline-block;color:var(--teal)}.hero .mark:after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:.35em;background:var(--yellow);z-index:-1;border-radius:7px;transform:rotate(-1.5deg)}.lead{max-width:840px;color:#425768;font-size:15px;font-weight:700;margin:0}.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800}.chip i{font-style:normal;font-size:14px}
+main{padding:8px 0 36px}.panel{background:#fff;border:1.5px solid var(--softline);border-radius:26px;box-shadow:0 8px 22px #2033440b}.controls{padding:18px;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}.step-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--muted);font-size:12px;font-weight:900}.num{width:26px;height:26px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font:900 14px/1 Arial,sans-serif}
+.seg{display:flex;gap:6px;background:#f2f7f7;padding:6px;border-radius:18px;flex-wrap:wrap}.seg button{flex:1;min-width:110px;background:transparent;border-radius:14px;padding:11px 10px;font-weight:900;font-size:15px;transition:transform .12s,box-shadow .12s,background .12s}.seg button small{display:block;font-size:11px;font-weight:700;color:var(--muted)}.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 3px 10px #1d374711,0 0 0 1.5px #cfe5de inset;color:var(--teal)}.seg button:hover{transform:translateY(-1px)}.mini-hint{margin:8px 2px 0;color:var(--muted);font-size:12px}
+.contextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-inline:4px}.contextbar strong{font-size:16px}.context-note{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px;margin-bottom:16px}.card{padding:18px;position:relative;overflow:hidden}.card h2{margin:0 0 4px;font-size:15px}.big{font-family:var(--display);font-size:clamp(34px,5vw,52px);line-height:1;font-weight:900;letter-spacing:-.04em;margin:8px 0 6px}.big small{font-size:18px;margin-left:4px}.sub{color:var(--muted);font-size:13px}.delta{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:999px;background:#eef4f4;font-size:12px;font-weight:900}.delta.good{background:var(--good);color:#0d6b58}.delta.bad{background:var(--bad);color:#a34c34}.card.live{border:2px dashed #b8dbd3;background:linear-gradient(180deg,#f7fdfb,#fff)}.badge-sticker{position:absolute;top:14px;right:14px;padding:5px 9px;background:var(--yellow);border:1.5px solid var(--line);border-radius:999px;font-size:11px;font-weight:900;transform:rotate(4deg)}
+.scale{display:grid;gap:12px}.scale-row{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;font-size:12px}.track{height:12px;background:#eef2f4;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px}.fill.hot{background:#d96d42}.fill.cool{background:#4d88c3}
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:14px}.mapbox{padding:18px}.sectiontop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.sectiontop h2{margin:0;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1.25}.sectiontop p{margin:4px 0 0;color:var(--muted);font-size:13px}.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:800}.swatches{display:flex;gap:3px}.swatches span{width:28px;height:13px;border:1px solid #00000012;border-radius:2px}.legend .cool{color:#2d67a2}.legend .hot{color:#b94e2f}
+.mapwrap{overflow:auto;padding:8px 2px 6px}.mapgrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,1fr);gap:5px;min-width:560px;max-width:770px;margin:0 auto;aspect-ratio:13/8.8;position:relative;background:linear-gradient(180deg,#fbfeff,#eef9fb 60%,#fff);border-radius:18px;padding:12px}.tile{position:relative;border:1.5px solid #2f455a24;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 1px 3px;box-shadow:0 2px 0 #20334515;transition:transform .12s,box-shadow .12s;line-height:1.1}.tile:hover{transform:translateY(-2px);box-shadow:0 6px 12px #26374422}.tile.selected{outline:3px solid var(--line);outline-offset:2px;z-index:3}.tile.peer{outline:2px solid var(--line);outline-offset:-2px}.tile.donor::after{content:"出";position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:#fff;font-size:10px;font-weight:900}.tile .name{font-size:clamp(9px,1vw,12px);font-weight:900;letter-spacing:-.05em}.tile .v{margin-top:4px;font-size:11px;font-weight:900}.tile .group{margin-top:2px;font-size:8px;font-weight:700;opacity:.86}
+.map-foot{margin-top:9px;color:var(--muted);font-size:12px}.side{padding:18px;display:flex;flex-direction:column;gap:12px}.sticker{display:inline-block;padding:6px 10px;background:var(--lav);border:1.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:900;transform:rotate(-3deg)}.selected-card{background:#fbfdfd;border:1.5px solid #e2ecee;border-radius:18px;padding:15px}.selected-card h3{margin:10px 0 4px;font-family:var(--display);font-size:26px;line-height:1.25}.selected-card p{margin:0;color:var(--muted);font-size:13px}.selected-numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.selected-numbers .box{border-top:1.5px dashed #d9e4e7;padding-top:8px}.selected-numbers span{display:block;color:var(--muted);font-size:11px}.selected-numbers strong{display:block;font-size:21px;line-height:1.2;font-weight:900}.selected-numbers .vote strong{font-size:29px;font-family:var(--display)}
+.actionbox{border:1.5px solid #dfe9ea;border-radius:18px;padding:14px;background:#fff}.actionbox h3{margin:0 0 5px;font-size:18px;font-family:var(--display)}.actionbox p{margin:0 0 10px;font-size:13px;color:var(--muted)}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btn,.btn-sub{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:14px;font-weight:900;transition:transform .12s,box-shadow .12s,background .12s}.btn{background:var(--teal);border:2px solid var(--teal);color:#fff;box-shadow:0 3px 0 #0f5e59}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn-sub{background:#fff;border:2px solid #cedce0;color:var(--ink)}.btn-sub:hover:not(:disabled){background:#f6fbfb}.btn:disabled,.btn-sub:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}select{width:100%;padding:11px 12px;border-radius:14px;border:2px solid #d7e3e6;background:#fff;color:var(--ink);margin-bottom:8px}
+.msg{padding:11px 12px;border-radius:14px;background:#eef7f5;color:#275b55;font-size:13px;font-weight:700}.tip{padding:12px 14px;border-radius:16px;background:#fff8ea;border:1.5px solid #ecd8b2;color:#6a5323;font-size:13px}.side-bottom{display:flex;gap:8px;flex-wrap:wrap}.side-bottom>*{flex:1}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.notes .panel{padding:18px}.notes h2{margin:0 0 8px;font-family:var(--display);font-size:21px}.notes p{margin:6px 0;font-size:14px}.note-list{display:grid;gap:10px}.note-item{display:flex;gap:10px;align-items:flex-start}.bubble{flex:none;width:28px;height:28px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-weight:900;color:var(--teal)}
+.details{margin-top:14px;padding:16px}.details summary{cursor:pointer;font-weight:900;font-size:15px}.details p,.details li{font-size:13px;color:var(--muted)}.tablewrap{max-height:380px;overflow:auto;margin-top:12px}.tablewrap table{width:100%;border-collapse:collapse;font-size:12px}.tablewrap th,.tablewrap td{padding:8px 9px;border-bottom:1px solid #e1e8ea;text-align:right;white-space:nowrap}.tablewrap th{position:sticky;top:0;background:#f0f6f5;color:var(--muted)}.tablewrap th:first-child,.tablewrap td:first-child{text-align:left}
+footer{padding:18px 0 42px}.footer-bar{display:flex;justify-content:center}.footer-home{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 16px;font-weight:900;box-shadow:0 4px 0 var(--line)}
+@media (max-width:980px){.controls,.kpis,.workspace,.notes{grid-template-columns:1fr}.hero-box{padding-right:24px}.selected-card h3{font-size:22px}.topbar .wrap{padding-block:6px}.home-btn{padding:9px 12px}}
+@media (max-width:640px){.wrap{padding-inline:16px}.hero h1{font-size:clamp(27px,10vw,42px)}.hero-chips{gap:8px}.chip{font-size:11px}.seg button{min-width:0;font-size:14px}.kpis .card{padding:16px}.sectiontop h2{font-size:26px}.topbar .wrap{align-items:flex-start;flex-direction:column;padding-block:10px}.home-btn{align-self:flex-end}.selected-numbers{grid-template-columns:1fr}.side-bottom{flex-direction:column}.side-bottom>*{flex:unset}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow"><i></i> 社会科・公民科　｜　選挙制度シミュレーション <span class="prototype">試作版</span></div><h1>住んでいる場所で1票の価値がちがう？</h1><p>人口が変わると、同じ選挙制度でも1票の重みが変わる。地図をタップして、どんな選挙区や議席の配分なら較差を小さくできるか試してみよう。</p></div></header>
-<main class="wrap main">
-<section class="panel controls" aria-label="シミュレーションの条件">
-<div><div class="label"><span class="step">1</span> 選挙の種類を選ぼう</div><div class="seg" id="modes" role="group" aria-label="選挙の種類"><button data-mode="smd"><small>衆議院</small>小選挙区</button><button data-mode="pr"><small>衆議院</small>比例代表</button><button data-mode="upper"><small>参議院</small>選挙区</button></div></div>
-<div><div class="label"><span class="step">2</span> いつの人口で考える？</div><div class="seg" id="years" role="group" aria-label="人口の年"><button data-year="1980">1980年</button><button data-year="2000">2000年</button><button data-year="2020">2020年</button><button data-year="2040">2040年<small>推計</small></button></div><p class="hint">選挙制度は現行のまま、人口だけを入れ替える。</p></div>
-</section>
-<div class="context"><span id="modecontext"></span><span class="poptag" id="national"></span></div>
-<section class="kpi" aria-label="全国の較差の比較">
-<div class="panel metric"><div class="cap" id="baselabel">現行の区割り・議席配分</div><div class="big" id="basegap"></div><div class="sub" id="baseextremes"></div></div>
-<div class="panel metric live" aria-live="polite"><div class="cap" id="livelabel">あなたの案の最大較差</div><div class="big" id="livegap"></div><div class="sub" id="liveextremes"></div><div class="delta" id="delta"></div></div>
-<div class="panel metric compare"><div class="cap">議員1人を選ぶのに必要な人口</div><div class="barrow"><span id="highname">価値が高い</span><div class="bartrack"><div class="barfill hot" id="highbar"></div></div><b id="highpop"></b></div><div class="barrow"><span id="lowname">価値が低い</span><div class="bartrack"><div class="barfill cool" id="lowbar"></div></div><b id="lowpop"></b></div><div class="sub" style="margin-top:7px" id="barcaption"></div></div>
-</section>
-<div class="note official" style="margin:0 0 14px" id="official" hidden><b>実際の小選挙区では、さらに県内にも較差がある。</b> 2022年改定の区割りに2020年の日本国民人口を当てはめると、福岡2区（547,664人）と鳥取2区（273,973人）の最大較差は <b>1.999倍</b>（政府公表値）。全国マップと上の数値は都道府県ごとの平均を用いたモデルであり、同じ指標ではない。</div>
-<section class="workspace">
-<div class="panel mapbox"><div class="sectionhead"><div><h2><span class="step">3</span> 地図をタップしてみよう</h2><p id="mapdesc"></p></div></div><div class="legend"><span class="cooltxt">低い</span><div class="swatches" id="swatches" aria-hidden="true"></div><span class="hottxt">高い</span><span class="legendnote">全国平均の1票の価値＝1.00</span></div>
-<div class="mapscroll"><div class="mapgrid" id="map" role="group" aria-label="都道府県の模式地図"><span class="compass" aria-hidden="true">N<b>↑</b></span><span class="mapwater one" aria-hidden="true">日本海</span><span class="mapwater two" aria-hidden="true">太平洋</span></div></div><p class="mapfoot" id="mapfoot"></p><p class="mapfoot mini">横にスクロールすると、地図全体を確認できます。</p></div>
-<div class="panel side"><div><div class="label"><span class="step">4</span> 選挙区・議席を変えてみよう</div><h2>あなたが選挙制度を考えるなら？</h2></div><div class="selectedbox" id="selection"></div><div class="action" id="boundaryAction"></div><div class="action" id="seatAction"></div><div id="message" class="status" role="status" aria-live="polite"></div><div class="sidebottom"><button class="secondary" id="undo">↶ 1つ戻す</button><button class="secondary" id="reset">現行案に戻す</button></div></div>
-</section>
-<div id="modelnote" class="note"></div>
+<div class="topbar">
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="brand-mark">社</span><span>社会科・公民科 Web教材</span></div>
+      <div class="crumb">選挙制度シミュレーション / 1票の重みを考える教材</div>
+    </div>
+    <a class="home-btn" href="../index.html" aria-label="ポータルサイトのトップページへ戻る">← トップにもどる</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-box panel">
+      <span class="eyebrow"><span class="dot"></span> さわって学ぶ社会科</span>
+      <h1>住んでいる場所で<br><span class="mark">1票の価値</span>がちがう？</h1>
+      <p class="lead">人口が変わると、同じ制度でも「1票の重み」は変わります。地図をさわって、議席の分け方を少し変えると、差がどう変わるか見てみよう。</p>
+      <div class="hero-chips">
+        <span class="chip"><i>🗺️</i> 地図を押して選ぶ</span>
+        <span class="chip"><i>🎚️</i> 人口の年を切り替える</span>
+        <span class="chip"><i>🪄</i> 議席を動かしてくらべる</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="panel controls">
+      <div>
+        <p class="step-label"><span class="num">1</span> どの選挙で見る？</p>
+        <div class="seg" id="modes">
+          <button data-mode="smd" aria-pressed="false"><small>衆議院</small>小選挙区</button>
+          <button data-mode="pr" aria-pressed="false"><small>衆議院</small>比例代表</button>
+          <button data-mode="upper" aria-pressed="false"><small>参議院</small>選挙区</button>
+        </div>
+        <p class="mini-hint" id="modecontext"></p>
+      </div>
+      <div>
+        <p class="step-label"><span class="num">2</span> いつの人口で考える？</p>
+        <div class="seg" id="years">
+          <button data-year="1980" aria-pressed="false">1980年</button>
+          <button data-year="2000" aria-pressed="false">2000年</button>
+          <button data-year="2020" aria-pressed="false">2020年</button>
+          <button data-year="2040" aria-pressed="false">2040年<small>推計</small></button>
+        </div>
+        <p class="mini-hint">制度はそのままで、人口だけを入れかえて見ます。</p>
+      </div>
+    </section>
 
-<details id="ibdetails" hidden><summary>発展：茨城県の7つの小選挙区で、区割りそのものを変えてみる（2020年）</summary><p>2022年改定の選挙区別日本国民人口（2020年国勢調査）を使用。2つの選挙区の境界を変更し、1万人分の地域を移すと仮定してみよう。実際の境界線・市町村の位置や隣接関係は考慮していない模式実験です。</p><div class="ibgrid" id="ibgrid" aria-label="茨城県の7選挙区別の人口棒グラフ"></div><div class="ibcontrols"><label>移す元の選挙区<select id="ibfrom"></select></label><label>移す先の選挙区<select id="ibto"></select></label><div class="ibthird"><div class="ibresult" id="ibresult" aria-live="polite"></div></div></div><div class="ibmoves"><button class="btn" id="ibmove">1万人分の地域を移す →</button><button class="secondary" id="ibreset">もとの区割りに戻す</button></div><p>出典：茨城県選挙管理委員会「18歳のわたしへ」令和8年度、データ④。ここでの較差は茨城県内の7区間の較差のみ。</p></details>
-<section class="under"><div class="panel"><h2>どうして1票の価値が変わるの？</h2><p>例えば、A選挙区では10万人、B選挙区では20万人が、それぞれ議員1人を選ぶとする。Aでは少ない人口で1人の代表を選べるので、人口を基準にすると、Aの1票の価値はBの2倍になる。</p><p><b>最大較差 ＝ 最も多い議員1人あたり人口 ÷ 最も少ない議員1人あたり人口</b></p><p class="hint">この教材は総人口を基準としたモデル（有権者数や実際の投票数ではない）。</p></div><div class="panel"><h2>考えてみよう</h2><div class="question"><span class="qnum">1</span><p><b>2020年から2040年に変えてみると？</b><small>どの地域の1票の価値が変わったか。その理由を人口の変化から考えよう。</small></p></div><div class="question"><span class="qnum">2</span><p><b>較差を小さくするには？</b><small>議席数を全国で変えずに、どこからどこへ議席を移せばよいだろう。</small></p></div><div class="question"><span class="qnum">3</span><p><b>較差が小さければ、それだけでよい？</b><small>地域の声、行政区画、地理・交通、選挙区の広さなど、ほかに大切なことは何だろう。</small></p></div></div></section>
-<details><summary>データで確かめる：選挙区・議席・人口の一覧</summary><p id="tableinfo"></p><div class="tablewrap"><table><thead><tr><th scope="col">選挙区・地域</th><th scope="col">人口（万人）</th><th scope="col">議席</th><th scope="col">1議席あたり（万人）</th><th scope="col">1票の価値</th></tr></thead><tbody id="tablebody"></tbody></table></div></details>
-<details><summary>出典・計算方法・教材の制約（先生向け）</summary><p>制度は2022年改定の衆議院選挙区・議席配分（小選挙区289、比例代表11ブロック176）および参議院選挙区（45区、総定数148・改選74）を固定。各年の当時の制度を再現するものではなく、同一制度に各年人口を当てはめる比較である。2026年12月7日時点の法令を参照。制度改正時にはデータの更新が必要。</p><ul><li>人口（1980・2000・2020年）：国立社会保障・人口問題研究所『人口統計資料集2024』<a href="https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2024/T12-02.files/sheet001.htm" target="_blank" rel="noopener">表12-2 都道府県別人口</a>（国勢調査、千人単位）。</li><li>2040年：同<a href="https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2024/T12-06.files/sheet001.htm" target="_blank" rel="noopener">表12-6 都道府県別人口の将来推計</a>（日本の地域別将来推計人口・令和5年推計、千人単位）。各年の全国人口表示は47都道府県の丸め値の合計。</li><li>制度・議席：<a href="https://laws.e-gov.go.jp/law/325AC1000000100/20260717_508AC1000000058" target="_blank" rel="noopener">公職選挙法（第4条・第13条・第14条・別表）</a>、群馬県選挙管理委員会 <a href="https://www.pref.gunma.jp/uploaded/attachment/691993.pdf" target="_blank" rel="noopener">『やさしい公職選挙法』令和7年度（参考資料3）</a>、茨城県選挙管理委員会 <a href="https://www.pref.ibaraki.jp/somu/shichoson/senkyo/senkan/shikumi/documents/r8_18sainowatashihe.pdf" target="_blank" rel="noopener">『18歳のわたしへ』令和8年度</a>、<a href="https://www.sangiin.go.jp/japanese/san60/s60_shiryou/senkyo.htm" target="_blank" rel="noopener">参議院議員選挙制度の変遷</a>。</li><li>小選挙区の実際の最大較差：内閣府・総務省（2022年6月17日）<a href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/gian_hokoku/20220617senkyogaiyo.pdf/%24File/20220617senkyogaiyo.pdf" target="_blank" rel="noopener">区割り改定案の勧告・概要書</a>。茨城県内の7区のデータは上記『18歳のわたしへ』データ④を参照。</li></ul><p>計算：各地域の総人口÷議席数＝議員1人あたり人口。最大較差＝その最大値÷最小値。相対的な1票の価値＝全国の人口÷全国の議席数を、各地域の議員1人あたり人口で割った値。1.00が全国平均に相当。参議院は1回の選挙で選ぶ改選数（74）を使用。総定数で計算しても較差・相対値は同じ。</p><p>小選挙区は都道府県内が均等人口になると仮定した定数配分モデルであり、289の選挙区の実際の人口や境界に基づく数値ではない。県内の詳細区割りは茨城県の例のみ。比例代表では隣接ブロックへの都道府県単位の移管（議席は自動では変えない）、参議院では隣接する区の合区（議席数は合算）・分割をモデル化する。議席移動は全国の合計を固定し、各地域に最低1議席を残す。実際には法改正、地勢・行政区画などの検討が必要。合区解除は1議席ずつに分けるため、解除前に合区へ必要な議席を配分する。分割時、残りの区に残りの議席を配分する。</p><p>地図：都道府県の配置を模式化したオリジナルのタイル地図。実際の形状・距離・面積・境界を表すものではない。海峡・橋・航路等を含む教材用の簡易な隣接関係を使用。都道府県名・数値・色を併記。背景色の段階は全国平均基準で全年度固定。試作版では外部通信・個人情報収集・学習履歴の保存を行わない（出典リンクを開く場合を除く）。</p></details>
-<footer class="footer">選挙制度シミュレーション ／ HTML単体・オフライン教材試作</footer>
+    <div class="contextbar">
+      <strong id="headline"></strong>
+      <div class="context-note" id="national"></div>
+    </div>
+
+    <section class="kpis">
+      <article class="panel card">
+        <span class="badge-sticker">今の制度</span>
+        <h2>いちばん大きな差</h2>
+        <div class="big" id="basegap"></div>
+        <div class="sub" id="baseextremes"></div>
+      </article>
+      <article class="panel card live">
+        <span class="badge-sticker">あなたの案</span>
+        <h2>いちばん大きな差</h2>
+        <div class="big" id="livegap"></div>
+        <div class="sub" id="liveextremes"></div>
+        <div class="delta" id="delta"></div>
+      </article>
+      <article class="panel card">
+        <h2>1人選ぶのに、何人必要？</h2>
+        <div class="scale">
+          <div class="scale-row"><b id="highname"></b><div class="track"><div class="fill hot" id="highbar"></div></div><span id="highpop"></span></div>
+          <div class="scale-row"><b id="lowname"></b><div class="track"><div class="fill cool" id="lowbar"></div></div><span id="lowpop"></span></div>
+        </div>
+        <p class="sub" id="barcaption" style="margin-top:10px"></p>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel mapbox">
+        <div class="sectiontop">
+          <div>
+            <h2>地図を押してみよう</h2>
+            <p id="mapdesc"></p>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="cool">低い</span>
+          <div class="swatches" id="swatches"></div>
+          <span class="hot">高い</span>
+          <span>全国平均は <b>1.00</b></span>
+        </div>
+        <div class="mapwrap">
+          <div class="mapgrid" id="map"></div>
+        </div>
+        <p class="map-foot" id="mapfoot"></p>
+      </article>
+
+      <aside class="side panel">
+        <div class="selected-card" id="selection"></div>
+
+        <div class="actionbox">
+          <h3>かんたん操作</h3>
+          <p>まず県を選びます。次に、議席を出す県と、受け取る県を決めます。</p>
+          <div id="seatAction"></div>
+        </div>
+
+        <div class="actionbox" id="boundaryBox">
+          <h3>区わりを少し変える</h3>
+          <p>制度に合わせて、ブロックや合区もためせます。</p>
+          <div id="boundaryAction"></div>
+        </div>
+
+        <div class="msg" id="message"></div>
+        <div class="tip" id="modelnote"></div>
+
+        <div class="side-bottom">
+          <button class="btn-sub" id="undo">1つもどす</button>
+          <button class="btn-sub" id="reset">はじめにもどす</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="notes">
+      <article class="panel">
+        <h2>見てほしいポイント</h2>
+        <div class="note-list">
+          <div class="note-item"><span class="bubble">1</span><p><b>人口が変わると差も変わる</b><br>同じ制度でも、人口の増え方・減り方で1票の重みは変わります。</p></div>
+          <div class="note-item"><span class="bubble">2</span><p><b>議席の分け方でも変わる</b><br>1議席をどこへ動かすかで、いちばん大きな差が小さくなることがあります。</p></div>
+          <div class="note-item"><span class="bubble">3</span><p><b>差を小さくするだけでは終わらない</b><br>地域のまとまりや、人口の少ない地域の声をどう届けるかも大切です。</p></div>
+        </div>
+      </article>
+      <article class="panel">
+        <h2>ことばの説明</h2>
+        <p><b>1票の価値</b>… その1票が、ほかの地域の1票とくらべて、どれくらい重いかを表したものです。</p>
+        <p><b>いちばん大きな差</b>… もっとも重い地域と、もっとも軽い地域の差です。一般には「1票の格差」ともいいます。</p>
+        <p><b>合区</b>… 2つ以上の県を1つの選挙区としてあつかうことです。</p>
+        <p><b>比例代表ブロック</b>… 衆議院の比例代表で使う広い地域のまとまりです。</p>
+      </article>
+    </section>
+
+    <details class="panel details">
+      <summary>くわしいデータを見る</summary>
+      <p id="tableinfo"></p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>地域</th><th>人口（万人）</th><th id="colseat">議席</th><th>1人あたり人口（万人）</th><th>1票の価値</th></tr></thead>
+          <tbody id="tablebody"></tbody>
+        </table>
+      </div>
+      <p>※ 2040年は推計です。数字は学習用に整理しています。</p>
+    </details>
+  </div>
 </main>
+<footer>
+  <div class="wrap footer-bar">
+    <a href="../index.html" class="footer-home">← ポータルサイトのトップページにもどる</a>
+  </div>
+</footer>
+
 <script>
 'use strict';
-// Population figures: thousands, 1980/2000/2020/2040; 2022 SMD seats, tile coordinates, PR block.
 const raw=[
 ['北海道',5576,5683,5225,4319,12,12,0,0],['青森',1524,1476,1238,914,3,12,1,1],['岩手',1422,1416,1211,924,3,12,2,1],['宮城',2082,2365,2302,2014,5,12,3,1],['秋田',1257,1189,960,686,3,11,2,1],['山形',1252,1244,1068,828,3,11,3,1],['福島',2035,2127,1833,1449,4,12,4,1],['茨城',2558,2986,2867,2473,7,12,5,2],['栃木',1792,2005,1933,1658,5,11,4,2],['群馬',1849,2025,1939,1673,5,10,4,2],['埼玉',5420,6938,7345,6953,16,11,5,2],['千葉',4735,5926,6284,5956,14,12,6,3],['東京',11618,12064,14048,14507,30,11,6,4],['神奈川',6924,8490,9237,8869,20,11,7,3],['新潟',2451,2476,2201,1751,5,10,3,5],['富山',1103,1121,1035,852,3,8,4,5],['石川',1119,1181,1133,979,3,7,3,5],['福井',794,829,767,639,2,7,4,5],['山梨',804,888,810,681,2,10,6,3],['長野',2084,2215,2048,1743,5,9,5,5],['岐阜',1960,2108,1979,1646,5,8,5,6],['静岡',3447,3767,3633,3116,8,9,6,6],['愛知',6222,7043,7542,7050,16,8,6,6],['三重',1687,1857,1770,1496,4,7,6,6],['滋賀',1080,1343,1414,1309,3,7,5,7],['京都',2527,2644,2578,2267,6,6,4,7],['大阪',8473,8805,8838,7874,19,6,5,7],['兵庫',5145,5551,5465,4767,12,5,4,7],['奈良',1209,1443,1324,1083,3,6,6,7],['和歌山',1087,1070,923,728,2,6,7,7],['鳥取',604,613,553,454,2,4,4,8],['島根',785,762,671,553,2,3,4,8],['岡山',1871,1951,1888,1646,4,4,5,8],['広島',2739,2879,2800,2428,6,3,5,8],['山口',1587,1528,1342,1059,3,2,5,8],['徳島',825,824,720,561,2,4,7,9],['香川',1000,1023,950,800,3,4,6,9],['愛媛',1507,1493,1335,1074,3,3,6,9],['高知',831,814,692,528,2,3,7,9],['福岡',4553,5016,5135,4762,11,1,5,10],['佐賀',866,877,811,688,2,0,5,10],['長崎',1591,1517,1312,1012,3,0,6,10],['熊本',1790,1859,1738,1493,4,1,6,10],['大分',1229,1221,1124,936,3,2,6,10],['宮崎',1152,1170,1070,889,3,2,7,10],['鹿児島',1785,1786,1588,1309,4,1,7,10],['沖縄',1107,1318,1467,1438,4,0,8,10]
 ];
@@ -47,57 +208,145 @@ const byid=i=>P[i-1];
 const PRN=['北海道','東北','北関東','南関東','東京','北陸信越','東海','近畿','中国','四国','九州'];
 const PRS=[8,12,19,23,19,10,21,28,10,6,20];
 const US={1:3,8:2,11:4,12:3,13:6,14:4,22:2,23:4,26:2,27:4,28:3,34:2,40:3};
-// Contiguous land borders plus selected strait/bridge neighbors; symmetric graph.
 const edges=[[1,2],[2,3],[2,5],[3,5],[3,4],[4,5],[4,6],[4,7],[5,6],[6,7],[6,15],[7,8],[7,9],[7,15],[8,9],[8,11],[8,12],[9,10],[9,11],[10,11],[10,15],[10,20],[11,12],[11,13],[11,19],[11,20],[12,13],[12,14],[13,14],[13,19],[14,19],[14,22],[15,16],[15,20],[16,17],[16,20],[16,21],[17,18],[17,21],[18,21],[18,25],[18,26],[19,20],[19,22],[20,21],[20,22],[20,23],[21,23],[21,24],[21,25],[22,23],[23,24],[24,25],[24,26],[24,29],[24,30],[25,26],[26,27],[26,28],[26,29],[27,28],[27,29],[27,30],[28,31],[28,33],[28,36],[29,30],[31,32],[31,33],[31,34],[32,34],[32,35],[33,34],[33,37],[34,35],[34,38],[35,40],[36,37],[36,38],[36,39],[37,38],[38,39],[38,44],[40,41],[40,43],[40,44],[41,42],[43,44],[43,45],[43,46],[44,45],[45,46],[46,47]];
 const adjacent=(a,b)=>edges.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
-const modes={smd:{total:289,desc:'衆議院 小選挙区：289区（各区1議席）',label:'都道府県の平均',default:13},pr:{total:176,desc:'衆議院 比例代表：全国11ブロック・176議席',label:'比例ブロック',default:11},upper:{total:74,desc:'参議院 選挙区：45区・改選74議席（総定数148）',label:'参議院選挙区',default:4}};
-const initial=m=>{if(m==='smd')return P.map(p=>({id:p.id,n:p.n,members:[p.id],s:p.smd}));if(m==='pr')return PRN.map((n,i)=>({id:100+i,n:n+'ブロック',short:n,members:P.filter(p=>p.pr===i).map(p=>p.id),s:PRS[i]}));return P.filter(p=>![32,39].includes(p.id)).map(p=>({id:p.id,n:p.id===31?'鳥取・島根':p.id===36?'徳島・高知':p.n,members:p.id===31?[31,32]:p.id===36?[36,39]:[p.id],s:US[p.id]||1}));};
+const modes={
+  smd:{total:289,desc:'衆議院の小選挙区。県ごとの平均で見ます。',label:'都道府県の平均',default:13},
+  pr:{total:176,desc:'衆議院の比例代表。11のブロックで見ます。',label:'比例ブロック',default:11},
+  upper:{total:74,desc:'参議院の選挙区。合区もあります。',label:'参議院選挙区',default:4}
+};
+const initial=m=>{
+  if(m==='smd') return P.map(p=>({id:p.id,n:p.n,members:[p.id],s:p.smd}));
+  if(m==='pr') return PRN.map((n,i)=>({id:100+i,n:n+'ブロック',short:n,members:P.filter(p=>p.pr===i).map(p=>p.id),s:PRS[i]}));
+  return P.filter(p=>![32,39].includes(p.id)).map(p=>({id:p.id,n:p.id===31?'鳥取・島根':p.id===36?'徳島・高知':p.n,members:p.id===31?[31,32]:p.id===36?[36,39]:[p.id],s:US[p.id]||1}));
+};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const states=Object.fromEntries(Object.keys(modes).map(m=>[m,{groups:initial(m),selected:modes[m].default,donor:null,history:[],msg:''}]));
-let mode='upper',year=2020; const S=()=>states[mode];const $=id=>document.getElementById(id);const groupFor=(groups,id)=>groups.find(g=>g.members.includes(id));
-const pop=g=>g.members.reduce((a,i)=>a+byid(i).p[year],0);const sum=(a,k)=>a.reduce((x,y)=>x+y[k],0);const national=()=>P.reduce((x,p)=>x+p.p[year],0);const unit=()=>national()/modes[mode].total;
+let mode='upper',year=2020;
+const S=()=>states[mode];
+const $=id=>document.getElementById(id);
+const groupFor=(groups,id)=>groups.find(g=>g.members.includes(id));
+const pop=g=>g.members.reduce((a,i)=>a+byid(i).p[year],0);
+const sum=(a,k)=>a.reduce((x,y)=>x+y[k],0);
+const national=()=>P.reduce((x,p)=>x+p.p[year],0);
+const unit=()=>national()/modes[mode].total;
 const stats=groups=>{const items=groups.map(g=>({...g,pop:pop(g),per:pop(g)/g.s,v:unit()/(pop(g)/g.s)})).sort((a,b)=>a.per-b.per||a.id-b.id);return {items,hi:items[0],lo:items.at(-1),gap:items.at(-1).per/items[0].per};};
-const man=n=>(n/10).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});const ratio=n=>n.toFixed(2);const fullpop=n=>(n*1000).toLocaleString('ja-JP');
-const colors=['#285f95','#6195c5','#b9d8ea','#f0f4f3','#f9d7ac','#e99a54','#bf502f'];const colorIndex=v=>v<.70?0:v<.85?1:v<.95?2:v<=1.05?3:v<=1.20?4:v<=1.40?5:6;
-const legend=['0.70未満','0.70以上0.85未満','0.85以上0.95未満','0.95以上1.05以下','1.05超1.20以下','1.20超1.40以下','1.40超'];colors.forEach((c,i)=>{const span=document.createElement('span');span.style.background=c;span.title=legend[i];$('swatches').append(span)});
-const map=$('map');P.forEach(p=>{const b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.style.gridColumn=p.x+1;b.style.gridRow=p.y+1;b.innerHTML=`<span class="name">${p.n}</span><span class="v"></span><span class="group"></span>`;b.addEventListener('click',()=>{S().selected=p.id;render()});map.append(b)});
+const man=n=>(n/10).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});
+const ratio=n=>n.toFixed(2);
+const colors=['#316aa5','#72a1cf','#bad8ee','#f2f6f5','#f9d7ac','#e99a54','#bf502f'];
+const colorIndex=v=>v<.70?0:v<.85?1:v<.95?2:v<=1.05?3:v<=1.20?4:v<=1.40?5:6;
+['0.70未満','0.70〜0.84','0.85〜0.94','0.95〜1.05','1.06〜1.20','1.21〜1.40','1.41以上'].forEach((label,i)=>{const s=document.createElement('span');s.style.background=colors[i];s.title=label;$('swatches').append(s)});
+const map=$('map');
+P.forEach(p=>{const b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.style.gridColumn=p.x+1;b.style.gridRow=p.y+1;b.innerHTML=`<span class="name">${p.n}</span><span class="v"></span><span class="group"></span>`;b.addEventListener('click',()=>{S().selected=p.id;render()});map.append(b)});
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const opt=(value,label)=>`<option value="${value}">${escapeHTML(label)}</option>`;const totalLabel=()=>mode==='upper'?'改選':'議席';
-function change(fn,msg){const s=S();s.history.push(clone(s.groups));fn(s.groups);if(s.groups.some(g=>!g.members.length||g.s<1)||sum(s.groups,'s')!==modes[mode].total||s.groups.flatMap(g=>g.members).length!==47||new Set(s.groups.flatMap(g=>g.members)).size!==47){s.groups=s.history.pop();s.msg='操作できません。議席数や地域の条件を確認してください。';render();return;}s.donor=null;s.msg=msg;render();}
+const opt=(value,label)=>`<option value="${value}">${escapeHTML(label)}</option>`;
+function change(fn,msg){
+  const s=S();
+  s.history.push(clone(s.groups));
+  fn(s.groups);
+  if(s.groups.some(g=>!g.members.length||g.s<1)||sum(s.groups,'s')!==modes[mode].total||s.groups.flatMap(g=>g.members).length!==47||new Set(s.groups.flatMap(g=>g.members)).size!==47){
+    s.groups=s.history.pop();
+    s.msg='その操作はできません。別の県で試してみてください。';
+    render();
+    return;
+  }
+  s.donor=null;
+  s.msg=msg;
+  render();
+}
 function joinName(members){return members.slice().sort((a,b)=>a-b).map(i=>byid(i).n).join('・');}
 function connected(members){if(members.length<2)return true;const seen=new Set([members[0]]);let growing=true;while(growing){growing=false;for(const a of members){if(!seen.has(a)&&[...seen].some(b=>adjacent(a,b))){seen.add(a);growing=true}}}return seen.size===members.length;}
-function render(){const s=S(),base=stats(initial(mode)),live=stats(s.groups),g=groupFor(s.groups,s.selected),item=live.items.find(v=>v.id===g.id),donor=s.donor===null?null:groupFor(s.groups,s.donor);const isModel=mode==='smd';const seats=totalLabel();
- document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.year===year)));
- $('modecontext').innerHTML=`<strong>${modes[mode].desc}</strong>　${isModel?'都道府県平均モデル':s.groups.length+'選挙区（あなたの案）'}`;$('national').innerHTML=`全国人口 <strong>${Math.round(national()/10).toLocaleString('ja-JP')}万人</strong>　${year===2040?'将来推計':'国勢調査'}`;
- $('baselabel').textContent=isModel?'現行配分の較差（県平均）':'現行の区割り・議席配分';$('livelabel').textContent=isModel?'あなたの案（県平均）の較差':'あなたの案の最大較差';$('basegap').innerHTML=ratio(base.gap)+'<small>倍</small>';$('livegap').innerHTML=ratio(live.gap)+'<small>倍</small>';$('baseextremes').textContent=`${base.hi.n} ⇄ ${base.lo.n}`;$('liveextremes').textContent=`${live.hi.n} ⇄ ${live.lo.n}`;
- const d=live.gap-base.gap;$('delta').className='delta '+(d<-.00001?'good':d>.00001?'bad':'');$('delta').textContent=Math.abs(d)<.00001?'現行案と同じ':d<0?`↓ 現行より ${ratio(-d)}ポイント縮小`:`↑ 現行より ${ratio(d)}ポイント拡大`;
- $('highname').textContent=live.hi.n.replace('ブロック','').length>7?'価値が高い':live.hi.n.replace('ブロック','');$('lowname').textContent=live.lo.n.replace('ブロック','').length>7?'価値が低い':live.lo.n.replace('ブロック','');$('highpop').textContent=man(live.hi.per)+'万人';$('lowpop').textContent=man(live.lo.per)+'万人';$('highbar').style.width=(live.hi.per/live.lo.per*100)+'%';$('lowbar').style.width='100%';$('barcaption').textContent=`同じ1議席でも、必要な人口に${ratio(live.gap)}倍の差がある。`;
- $('mapdesc').textContent=mode==='pr'?'同じ比例ブロックの都道府県は同じ色。下段にブロック名を表示。':mode==='upper'?'合区は同じ色・同じ選挙区。数字は1票の相対的な価値。':'県内の選挙区の人口を均等と仮定。数字は1票の相対的な価値。';
- map.querySelectorAll('.tile').forEach(b=>{const p=byid(+b.dataset.id),gg=groupFor(s.groups,p.id),v=live.items.find(a=>a.id===gg.id),ci=colorIndex(v.v);b.style.background=colors[ci];b.style.color=ci===0||ci===6?'#fff':'#193348';b.classList.toggle('selected',p.id===s.selected);b.classList.toggle('peer',p.id!==s.selected&&gg.id===g.id);b.classList.toggle('donor',donor&&gg.id===donor.id);b.setAttribute('aria-pressed',String(p.id===s.selected));b.querySelector('.v').textContent=ratio(v.v);b.querySelector('.group').textContent=mode==='pr'?gg.short:mode==='upper'&&gg.members.length>1?'合区':`${gg.s}${mode==='smd'?'区':'席'}`;b.title=`${p.n}｜${gg.n}｜1票の価値 ${ratio(v.v)}｜議員1人あたり ${man(v.per)}万人`;b.setAttribute('aria-label',b.title);});
- $('mapfoot').textContent='地図は都道府県の位置を模式化したもの。数字が1より大きいと全国平均より価値が高く、1より小さいと低い。選択した選挙区は枠線で表示。';
- const baseg=groupFor(initial(mode),s.selected),basep=byid(s.selected).p[year],changePop=(basep/byid(s.selected).p[2020]-1)*100;
- $('selection').innerHTML=`<span class="tag">${escapeHTML(modes[mode].label)}</span><h3>${escapeHTML(g.n)}${mode==='smd'?'（平均）':''}</h3><p class="selnote">選択：${byid(s.selected).n}　${year}年${year===2040?'（推計）':''}${year!==2020?' ／ 2020年比 '+(changePop>=0?'+':'')+changePop.toFixed(1)+'%':''}${g.members.length>1?'・'+g.members.length+'都道府県':''}</p><div class="numbers"><div><span>${mode==='upper'?'改選数':mode==='smd'?'小選挙区数':'議席数'}</span><strong>${g.s}<small>${mode==='smd'?'区':'議席'}</small></strong></div><div><span>${mode==='smd'?'県人口':'選挙区人口'}</span><strong>${man(item.pop)}<small>万人</small></strong></div><div><span>議員1人あたり人口</span><strong>${man(item.per)}<small>万人</small></strong></div><div><span>1票の価値（全国平均比）</span><strong class="vote" style="color:${item.v>1.05?'#ae492c':item.v<.95?'#285f95':'#294d55'}">${ratio(item.v)}<small>倍</small></strong></div></div>`;
- let boundary='';
- if(mode==='pr'){
-   const options=s.groups.filter(x=>x.id!==g.id&&x.members.some(b=>adjacent(s.selected,b)));
-   const ok=g.members.length>1&&connected(g.members.filter(i=>i!==s.selected))&&options.length>0;
-   boundary=`<h3>ブロックを変更する</h3><p>${byid(s.selected).n}を、隣接する別のブロックへ移す（議席数はそのまま）。</p>${ok?`<select aria-label="移動先ブロック" id="boundaryTarget">${options.map(x=>opt(x.id,x.n)).join('')}</select><button class="btn full" id="boundaryMove">このブロックへ移す</button>`:`<p>この県は現在移動できません（空のブロック・分断が生じる場合など）。別の県を選んでください。</p>`}`;
- }else if(mode==='upper'){
-   const options=s.groups.filter(x=>x.id!==g.id&&g.members.some(a=>x.members.some(b=>adjacent(a,b))));const splitok=g.members.length>1&&g.s>=2&&connected(g.members.filter(i=>i!==s.selected));
-   boundary=`<h3>合区・合区の解除</h3><p>隣り合う選挙区を1つにする。議席数は合算する。</p>${options.length?`<select id="boundaryTarget" aria-label="合区相手">${options.map(x=>opt(x.id,x.n)).join('')}</select><button class="btn full" id="boundaryMove">選んだ区と合区する</button>`:'<p>隣り合う別の選挙区がありません。</p>'}${g.members.length>1?`<button class="secondary full" id="split" style="margin-top:7px" ${splitok?'':'disabled'}>${byid(s.selected).n}を独立した選挙区にする</button>${!splitok?'<p style="margin-top:5px">解除には2議席以上と、残る地域がつながっていることが必要。</p>':''}`:''}`;
- }else boundary=`<h3>小選挙区の数を変える</h3><p>県を選び、全国289区の合計を保ったまま、別の県と選挙区の数を1つ移し替える。県内は均等人口と仮定する。</p>`;
- $('boundaryAction').innerHTML=boundary;
- if($('boundaryMove'))$('boundaryMove').onclick=()=>{const target=+$("boundaryTarget").value,t=s.groups.find(x=>x.id===target);if(!t)return;if(mode==='pr'){const name=byid(s.selected).n;change(groups=>{const a=groupFor(groups,s.selected),b=groups.find(x=>x.id===target);a.members=a.members.filter(i=>i!==s.selected);b.members.push(s.selected)},`${name}を${g.n}から${t.n}へ移しました。`)}else{change(groups=>{const a=groupFor(groups,s.selected),b=groups.find(x=>x.id===target);a.members=[...a.members,...b.members].sort((i,j)=>i-j);a.s+=b.s;a.n=joinName(a.members);groups.splice(groups.indexOf(b),1)},`${g.n}と${t.n}を合区しました。`)}};
- if($('split'))$('split').onclick=()=>{const p=s.selected;change(groups=>{const a=groupFor(groups,p);a.members=a.members.filter(i=>i!==p);a.s--;a.n=joinName(a.members);const newid=Math.max(100,...groups.map(x=>x.id))+1;groups.push({id:newid,n:byid(p).n,members:[p],s:1})},`${byid(p).n}を1議席の独立選挙区にしました。`)};
- const seatword=mode==='smd'?'1選挙区':'1議席';$('seatAction').innerHTML=`<h3>${mode==='smd'?'選挙区数':'議席'}を移し替える</h3>${donor?`<div class="transferbox">移す元：${escapeHTML(donor.n)}（${donor.s}${mode==='smd'?'区':'議席'}）</div><p>地図から移す先を選び、「移す」を押す。</p><div class="btnrow"><button class="btn" id="seatmove" ${donor.id===g.id||donor.s<=1?'disabled':''}>${seatword}をここへ移す</button><button class="secondary" id="cancel">取消</button></div>`:`<p>選択した地域から${seatword}を別の地域に移す。全国の合計は${modes[mode].total}のまま。</p><button class="secondary full" id="start" ${g.s<=1?'disabled':''}>ここを移す元にする</button>${g.s<=1?'<p style="margin-top:6px">各選挙区に最低1議席を残す。</p>':''}`}`;
- if($('start'))$('start').onclick=()=>{s.donor=s.selected;s.msg='移す先の地域を地図で選んでください。';render()};if($('cancel'))$('cancel').onclick=()=>{s.donor=null;s.msg='議席移動を取り消しました。';render()};if($('seatmove'))$('seatmove').onclick=()=>{if(!donor||donor.id===g.id||donor.s<=1)return;change(groups=>{groupFor(groups,s.donor).s--;groupFor(groups,s.selected).s++},`${donor.n}から${g.n}へ${seatword}を移しました。`)};
- $('message').textContent=s.msg||'まずは地図の気になる地域を選んでみよう。';$('undo').disabled=s.history.length===0;$('reset').disabled=s.history.length===0&&s.donor===null;$('modelnote').innerHTML=isModel?'<b>この画面は都道府県間の平均較差のモデルです。</b> 県内の人口が均等に分かれると仮定し、都道府県の人口÷選挙区数を比較しています。実際の289小選挙区の最大較差とは異なります。':'<b>この画面は人口ベースのシミュレーションです。</b> 現行制度に各年の総人口を当てはめ、議員1人あたりの人口を比較しています。実際の投票価値の較差は有権者数などを用いて計算されます。';$('official').hidden=!isModel;$('ibdetails').hidden=!isModel;
- $('tableinfo').textContent=`${year}年${year===2040?'（推計）':''}のあなたの案。価値が高い順に表示。${mode==='upper'?'議席は1回の選挙で選ぶ改選数。':''}${isModel?'地域は都道府県、県内平均。':''}`;$('tablebody').innerHTML=live.items.map(v=>`<tr><td>${escapeHTML(v.n)}</td><td>${man(v.pop)}</td><td>${v.s}</td><td>${man(v.per)}</td><td>${ratio(v.v)}</td></tr>`).join('');
+
+function render(){
+  const s=S(),base=stats(initial(mode)),live=stats(s.groups),g=groupFor(s.groups,s.selected),item=live.items.find(v=>v.id===g.id),donor=s.donor===null?null:groupFor(s.groups,s.donor);
+  const isModel=mode==='smd';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  document.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.year===year)));
+  $('modecontext').innerHTML=`<strong>${modes[mode].desc}</strong>`;
+  $('headline').textContent=mode==='smd'?'衆議院 小選挙区':mode==='pr'?'衆議院 比例代表':'参議院 選挙区';
+  $('national').innerHTML=`全国人口 <strong>${Math.round(national()/10).toLocaleString('ja-JP')}万人</strong> ・ ${year===2040?'2040年（推計）':'国勢調査'}`;
+  $('basegap').innerHTML=`${ratio(base.gap)}<small>倍</small>`;
+  $('livegap').innerHTML=`${ratio(live.gap)}<small>倍</small>`;
+  $('baseextremes').textContent=`重い: ${base.hi.n} ／ 軽い: ${base.lo.n}`;
+  $('liveextremes').textContent=`重い: ${live.hi.n} ／ 軽い: ${live.lo.n}`;
+  const d=live.gap-base.gap;
+  $('delta').className='delta'+(d<-.00001?' good':d>.00001?' bad':'');
+  $('delta').textContent=Math.abs(d)<.00001?'今の制度と同じ':d<0?`差が ${ratio(-d)} 縮んだ`:`差が ${ratio(d)} 広がった`;
+  $('highname').textContent=live.hi.n;
+  $('lowname').textContent=live.lo.n;
+  $('highpop').textContent=`${man(live.hi.per)}万人`;
+  $('lowpop').textContent=`${man(live.lo.per)}万人`;
+  $('highbar').style.width=(live.hi.per/live.lo.per*100)+'%';
+  $('lowbar').style.width='100%';
+  $('barcaption').textContent=`同じ1議席でも、必要な人口に ${ratio(live.gap)} 倍の差があります。`;
+  $('mapdesc').textContent=mode==='pr'?'同じブロックは同じ色です。':'数字が大きいほど、その地域の1票は全国平均より重いです。';
+  map.querySelectorAll('.tile').forEach(b=>{
+    const p=byid(+b.dataset.id),gg=groupFor(s.groups,p.id),v=live.items.find(a=>a.id===gg.id),ci=colorIndex(v.v);
+    b.style.background=colors[ci]; b.style.color=(ci===0||ci===6)?'#fff':'#1e3346';
+    b.classList.toggle('selected',p.id===s.selected);
+    b.classList.toggle('peer',p.id!==s.selected&&gg.id===g.id);
+    b.classList.toggle('donor',donor&&gg.id===donor.id);
+    b.querySelector('.v').textContent=ratio(v.v);
+    b.querySelector('.group').textContent=mode==='pr'?gg.short:mode==='upper'&&gg.members.length>1?'合区':`${gg.s}${mode==='smd'?'区':'席'}`;
+    b.title=`${p.n}｜1票の価値 ${ratio(v.v)} 倍`;
+  });
+  $('mapfoot').textContent='地図は学習用の簡単な配置です。選んだ県は太い線で囲まれます。';
+  const basep=byid(s.selected).p[year],changePop=(basep/byid(s.selected).p[2020]-1)*100;
+  $('selection').innerHTML=`<span class="sticker">今えらんでいる地域</span><h3>${escapeHTML(g.n)}${mode==='smd'?'（県平均）':''}</h3><p>選んだ県: ${byid(s.selected).n} ・ ${year}年${year===2040?'（推計）':''}${year!==2020?` ・ 2020年比 ${changePop>=0?'+':''}${changePop.toFixed(1)}%`:''}</p><div class="selected-numbers"><div class="box"><span>${mode==='smd'?'小選挙区の数':mode==='upper'?'改選数':'議席数'}</span><strong>${g.s}${mode==='smd'?'区':'議席'}</strong></div><div class="box"><span>${mode==='smd'?'県の人口':'その地域の人口'}</span><strong>${man(item.pop)}万人</strong></div><div class="box"><span>議員1人あたりの人口</span><strong>${man(item.per)}万人</strong></div><div class="box vote"><span>1票の価値</span><strong style="color:${item.v>1.05?'#b24b30':item.v<.95?'#2f69a5':'#294d55'}">${ratio(item.v)}倍</strong></div></div>`;
+
+  const seatWord=mode==='smd'?'1区':'1議席';
+  if(donor){
+    $('seatAction').innerHTML=`<p><b>出す県:</b> ${escapeHTML(donor.n)}</p><div class="btnrow"><button class="btn" id="seatmove" ${donor.id===g.id||donor.s<=1?'disabled':''}>${seatWord}をここへ入れる</button><button class="btn-sub" id="cancel">やめる</button></div>`;
+  }else{
+    $('seatAction').innerHTML=`<div class="btnrow"><button class="btn-sub full" id="start" ${g.s<=1?'disabled':''}>この地域を「出す側」にする</button></div><p class="mini-hint" style="margin-top:8px">そのあと、地図で「受け取る側」をえらびます。${g.s<=1?'最低1議席は残すので、この地域からは動かせません。':''}</p>`;
+  }
+  if($('start')) $('start').onclick=()=>{s.donor=s.selected;s.msg='つぎに、議席を入れたい地域を地図で選んでください。';render()};
+  if($('cancel')) $('cancel').onclick=()=>{s.donor=null;s.msg='議席を動かす操作をやめました。';render()};
+  if($('seatmove')) $('seatmove').onclick=()=>{if(!donor||donor.id===g.id||donor.s<=1)return;change(groups=>{groupFor(groups,s.donor).s--;groupFor(groups,s.selected).s++},`${donor.n} から ${g.n} へ ${seatWord} を動かしました。`) };
+
+  let boundary='';
+  if(mode==='pr'){
+    const options=s.groups.filter(x=>x.id!==g.id&&x.members.some(b=>adjacent(s.selected,b)));
+    const ok=g.members.length>1&&connected(g.members.filter(i=>i!==s.selected))&&options.length>0;
+    boundary = ok
+      ? `<select id="boundaryTarget" aria-label="移す先のブロック">${options.map(x=>opt(x.id,x.n)).join('')}</select><button class="btn full" id="boundaryMove">この県を別のブロックへ移す</button>`
+      : '<p>この県は今の状態ではブロックを変えられません。</p>';
+  } else if(mode==='upper'){
+    const options=s.groups.filter(x=>x.id!==g.id&&g.members.some(a=>x.members.some(b=>adjacent(a,b))));
+    const splitok=g.members.length>1&&g.s>=2&&connected(g.members.filter(i=>i!==s.selected));
+    boundary = `${options.length?`<select id="boundaryTarget" aria-label="合区する相手">${options.map(x=>opt(x.id,x.n)).join('')}</select><button class="btn full" id="boundaryMove">えらんだ区と合区する</button>`:'<p>合区できる近くの区がありません。</p>'}${g.members.length>1?`<button class="btn-sub full" id="split" style="margin-top:8px" ${splitok?'':'disabled'}>${byid(s.selected).n} を分けて1つの区にもどす</button>`:''}`;
+  } else {
+    boundary = '<p>小選挙区では、上の「議席を動かす」操作で差の変化を見てみましょう。</p>';
+  }
+  $('boundaryAction').innerHTML=boundary;
+  $('boundaryBox').style.display = mode==='smd' ? 'block' : 'block';
+  if($('boundaryMove')) $('boundaryMove').onclick=()=>{
+    const target=+$('boundaryTarget').value, t=s.groups.find(x=>x.id===target); if(!t) return;
+    if(mode==='pr'){
+      const name=byid(s.selected).n;
+      change(groups=>{const a=groupFor(groups,s.selected),b=groups.find(x=>x.id===target);a.members=a.members.filter(i=>i!==s.selected);b.members.push(s.selected)}, `${name} を ${g.n} から ${t.n} へ移しました。`);
+    } else {
+      change(groups=>{const a=groupFor(groups,s.selected),b=groups.find(x=>x.id===target);a.members=[...a.members,...b.members].sort((i,j)=>i-j);a.s+=b.s;a.n=joinName(a.members);groups.splice(groups.indexOf(b),1)}, `${g.n} と ${t.n} を合区しました。`);
+    }
+  };
+  if($('split')) $('split').onclick=()=>{const p=s.selected;change(groups=>{const a=groupFor(groups,p);a.members=a.members.filter(i=>i!==p);a.s--;a.n=joinName(a.members);const newid=Math.max(100,...groups.map(x=>x.id))+1;groups.push({id:newid,n:byid(p).n,members:[p],s:1})}, `${byid(p).n} を分けて、1つの選挙区にもどしました。`)};
+
+  $('message').textContent=s.msg||'気になる県を1つ選んで、まずは数字のちがいを見てみよう。';
+  $('undo').disabled=s.history.length===0;
+  $('reset').disabled=s.history.length===0&&s.donor===null;
+  $('modelnote').innerHTML = isModel
+    ? '※ 小選挙区は、県の中の人口が同じくらいに分かれていると考える学習用モデルです。実際の区わりそのものを再現したものではありません。'
+    : '※ この教材では、人口をもとに学習用の比較をしています。実際の計算では、有権者数などを使うこともあります。';
+  $('tableinfo').textContent = `${year}年${year===2040?'（推計）':''}のデータです。上に行くほど、1票の価値が高い地域です。`;
+  $('colseat').textContent = mode==='smd'?'区数':mode==='upper'?'議席':'議席';
+  $('tablebody').innerHTML = live.items.map(v=>`<tr><td>${escapeHTML(v.n)}</td><td>${man(v.pop)}</td><td>${v.s}</td><td>${man(v.per)}</td><td>${ratio(v.v)}</td></tr>`).join('');
 }
-$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){mode=b.dataset.mode;render()}});$('years').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b){year=+b.dataset.year;render()}});$('undo').onclick=()=>{const s=S();if(s.history.length){s.groups=s.history.pop();s.donor=null;s.msg='直前の操作を戻しました。';render()}};$('reset').onclick=()=>{const s=S();s.groups=initial(mode);s.history=[];s.donor=null;s.msg='現行の区割り・議席配分に戻しました。';render()};
-const IB=[495619,354299,451442,311358,279586,534093,382793];let ib=IB.slice();const ibopts=IB.map((_,i)=>opt(i,`茨城${i+1}区`)).join('');$('ibfrom').innerHTML=ibopts;$('ibto').innerHTML=ibopts;$('ibfrom').value='5';$('ibto').value='4';
-function renderIb(){const a=+$('ibfrom').value,b=+$('ibto').value,max=Math.max(...ib),gap=max/Math.min(...ib);$('ibgrid').innerHTML=ib.map((p,i)=>`<div class="ibcol"><span>${(p/10000).toFixed(1)}万</span><div class="ibbar ${i===a?'a':i===b?'b':''}" style="height:${p/max*105}px"></div><span>${i+1}区</span></div>`).join('');$('ibresult').innerHTML=`県内の最大較差<br><b>${ratio(gap)}倍</b> <small>（もと ${ratio(Math.max(...IB)/Math.min(...IB))}倍）</small>`;$('ibmove').disabled=a===b||ib[a]<=10000;}
-$('ibfrom').onchange=renderIb;$('ibto').onchange=renderIb;$('ibmove').onclick=()=>{const a=+$('ibfrom').value,b=+$('ibto').value;if(a!==b&&ib[a]>10000){ib[a]-=10000;ib[b]+=10000;renderIb()}};$('ibreset').onclick=()=>{ib=IB.slice();renderIb()};
-renderIb();render();
+
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]'); if(b){mode=b.dataset.mode; render();}});
+$('years').addEventListener('click',e=>{const b=e.target.closest('[data-year]'); if(b){year=+b.dataset.year; render();}});
+$('undo').onclick=()=>{const s=S(); if(s.history.length){s.groups=s.history.pop(); s.donor=null; s.msg='1つ前の状態にもどしました。'; render();}};
+$('reset').onclick=()=>{const s=S(); s.groups=initial(mode); s.history=[]; s.donor=null; s.msg='はじめの状態にもどしました。'; render();};
+render();
 </script>
-</body></html>
+</body>
+</html>
